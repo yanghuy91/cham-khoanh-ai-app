@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#1d4ed8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Chấm Khoanh AI</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left" id="topbar-left">
+        <a href="#/" class="brand">
+          <img src="./icon.svg" alt="" class="brand-logo">
+          <span>Chấm Khoanh AI</span>
+        </a>
+      </div>
+      <div class="topbar-right" id="topbar-right">
+        <span class="ai-dot" id="ai-status-pill" title="Trạng thái AI">AI...</span>
+      </div>
+    </header>
+
+    <main id="main-view" class="main-view"></main>
+
+    <nav class="bottom-nav" id="bottom-nav">
+      <a href="#/" class="nav-item" data-nav="home">
+        <span class="nav-icon">📚</span>
+        <span class="nav-label">Bài kiểm tra</span>
+      </a>
+      <a href="#/settings" class="nav-item" data-nav="settings">
+        <span class="nav-icon">📱</span>
+        <span class="nav-label">Kết nối &amp; Cài đặt</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Camera Viewfinder Modal -->
+  <div id="camera-modal" class="camera-modal hidden" role="dialog" aria-modal="true">
+    <div class="camera-header">
+      <button type="button" class="cam-btn-ghost" id="cam-close-btn">✕ Đóng</button>
+      <span class="cam-title" id="cam-count-label">Chụp đề / bài làm</span>
+      <button type="button" class="cam-btn-ghost" id="cam-torch-btn" style="display:none">🔦 Đèn</button>
+    </div>
+    <div class="camera-stage">
+      <video id="cam-video" playsinline autoplay muted></video>
+      <div class="cam-guide"></div>
+    </div>
+    <div class="camera-footer">
+      <button type="button" class="cam-shutter" id="cam-shutter-btn" aria-label="Chụp ảnh"></button>
+      <button type="button" class="cam-done-btn" id="cam-done-btn">Xong (0)</button>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  </script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
